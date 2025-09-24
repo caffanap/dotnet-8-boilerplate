@@ -9,7 +9,7 @@ using System.Security.Claims;
 namespace Contact.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/user")]
 [Authorize]
 public class UserController : ControllerBase
 {

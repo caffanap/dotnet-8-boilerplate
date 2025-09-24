@@ -6,9 +6,9 @@ Content-Type: application/json
   "username": "testuser2",
   "email": "test2@example.com",
   "password": "Password123!",
-  "firstName": "Jane",
-  "lastName": "Smith",
-  "phoneNumber": "+1987654321"
+  "first_name": "Jane",
+  "last_name": "Smith",
+  "phone_number": "+1987654321"
 }
 
 ### Test Login
@@ -30,11 +30,11 @@ Content-Type: application/json
 Authorization: Bearer YOUR_JWT_TOKEN_HERE
 
 {
-  "firstName": "Jane Updated",
-  "lastName": "Smith Updated",
-  "phoneNumber": "+1987654321",
+  "first_name": "Jane Updated",
+  "last_name": "Smith Updated",
+  "phone_number": "+1987654321",
   "address": "456 Oak Ave",
-  "jobTitle": "Lead Developer",
+  "job_title": "Lead Developer",
   "company": "Awesome Tech"
 }
 
@@ -48,7 +48,7 @@ Content-Type: application/json
 Authorization: Bearer YOUR_JWT_TOKEN_HERE
 
 {
-  "deviceInfo": "iPhone 15 Pro"
+  "device_info": "iPhone 15 Pro"
 }
 
 ### Test Search Users
@@ -60,22 +60,22 @@ GET http://localhost:8080/api/user/2
 Authorization: Bearer YOUR_JWT_TOKEN_HERE
 
 ### Test Create Carrier History
-POST http://localhost:8080/api/carriers
+POST http://localhost:8080/api/carrier
 Content-Type: application/json
 Authorization: Bearer YOUR_JWT_TOKEN_HERE
 
 {
-  "companyName": "XYZ Transport",
+  "company_name": "XYZ Transport",
   "position": "Truck Driver",
-  "startDate": "2021-06-01T00:00:00Z",
-  "endDate": "2024-05-31T00:00:00Z",
+  "start_date": "2021-06-01T00:00:00Z",
+  "end_date": "2024-05-31T00:00:00Z",
   "description": "Regional delivery and freight transport",
-  "vehicleType": "Box truck",
-  "licenseNumber": "CDL-789012"
+  "vehicle_type": "Box truck",
+  "license_number": "CDL-789012"
 }
 
 ### Test Get User's Carrier History
-GET http://localhost:8080/api/carriers
+GET http://localhost:8080/api/carrier/my-carriers
 Authorization: Bearer YOUR_JWT_TOKEN_HERE
 
 ### Health Check

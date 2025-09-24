@@ -71,8 +71,8 @@ public class AuthService : IAuthService
             Username = registerDto.Username,
             Email = registerDto.Email,
             PasswordHash = hashedPassword,
-            FirstName = registerDto.FirstName,
-            LastName = registerDto.LastName,
+            FirstName = registerDto.FirstName ?? string.Empty,
+            LastName = registerDto.LastName ?? string.Empty,
             CreatedAt = DateTime.UtcNow
         };
 

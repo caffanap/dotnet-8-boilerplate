@@ -5,7 +5,7 @@ using Contact.DTOs;
 namespace Contact.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/test")]
 public class TestController : BaseController
 {
     [HttpGet("public")]

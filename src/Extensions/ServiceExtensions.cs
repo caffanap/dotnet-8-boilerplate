@@ -81,6 +81,11 @@ public static class ServiceExtensions
         {
             // Add global validation filter
             options.Filters.Add<ValidationFilter>();
+        })
+        .AddJsonOptions(options =>
+        {
+            // Use snake_case naming policy
+            options.JsonSerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.SnakeCaseLower;
         });
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen(c =>
