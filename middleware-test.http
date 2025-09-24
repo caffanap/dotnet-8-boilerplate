@@ -1,0 +1,106 @@
+### JWT Middleware Testing
+
+# Variables
+@baseUrl = http://localhost:5059
+@token = your-jwt-token-here
+
+### 1. Test public endpoint (should work without token)
+GET {{baseUrl}}/api/test/public
+
+### 2. Test protected endpoint without token (should return 401)
+GET {{baseUrl}}/api/test/protected
+
+### 3. Register new user to get token
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "testuser123",
+  "email": "testuser123@example.com",
+  "password": "Test123!"
+}
+
+### 4. Login to get JWT token
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "testuser123@example.com",
+  "password": "Test123!"
+}
+
+### 5. Test protected endpoint with valid token (should work)
+GET {{baseUrl}}/api/test/protected
+Authorization: Bearer {{token}}
+
+### 6. Test user info endpoint (should return user details)
+GET {{baseUrl}}/api/test/user-info
+Authorization: Bearer {{token}}
+
+### 7. Test ownership check (replace 1 with your actual user ID)
+GET {{baseUrl}}/api/test/owner-check/1
+Authorization: Bearer {{token}}
+
+### 8. Test ownership check with different user ID (should show not owner)
+GET {{baseUrl}}/api/test/owner-check/999
+Authorization: Bearer {{token}}
+
+### 9. Test owner required endpoint (should work if you own resource)
+POST {{baseUrl}}/api/test/owner-required/1
+Authorization: Bearer {{token}}
+
+### 10. Test owner required endpoint with different user (should return 403)
+POST {{baseUrl}}/api/test/owner-required/999
+Authorization: Bearer {{token}}
+
+### 11. Test with expired/invalid token (should return 401)
+GET {{baseUrl}}/api/test/protected
+Authorization: Bearer invalid.token.here
+
+### 12. Test existing contacts endpoint (should work with middleware)
+GET {{baseUrl}}/api/contacts
+Authorization: Bearer {{token}}
+
+### 13. Test existing carriers endpoint (should work with middleware)
+GET {{baseUrl}}/api/carriers
+Authorization: Bearer {{token}}
+
+### 14. Create contact using middleware user ID
+POST {{baseUrl}}/api/contacts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe.middleware@example.com",
+  "phoneNumber": "+62812345678",
+  "address": "Jakarta, Indonesia"
+}
+
+### 15. Test middleware error handling - no Bearer prefix
+GET {{baseUrl}}/api/test/protected
+Authorization: {{token}}
+
+### 16. Test middleware error handling - empty Authorization header
+GET {{baseUrl}}/api/test/protected
+Authorization: Bearer
+
+### 17. Test middleware bypass for auth endpoints
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "testuser123@example.com",
+  "password": "Test123!"
+}
+
+### 18. Check logs endpoint (if available)
+GET {{baseUrl}}/health
+
+### Notes for testing:
+# 1. Copy the JWT token from login response and replace {{token}} variable
+# 2. Replace user IDs with actual IDs from your database
+# 3. Check application logs to see middleware activity
+# 4. Test both valid and invalid scenarios
+# 5. Ensure middleware correctly extracts user ID from JWT claims

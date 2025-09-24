@@ -1,0 +1,82 @@
+### Test User Profile Creation
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "testuser2",
+  "email": "test2@example.com",
+  "password": "Password123!",
+  "firstName": "Jane",
+  "lastName": "Smith",
+  "phoneNumber": "+1987654321"
+}
+
+### Test Login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test2@example.com",
+  "password": "Password123!"
+}
+
+### Test Get User Profile (add Authorization header with JWT from login)
+GET http://localhost:8080/api/user/profile
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Test Update User Profile (add Authorization header with JWT from login)
+PUT http://localhost:8080/api/user/profile
+Content-Type: application/json
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+{
+  "firstName": "Jane Updated",
+  "lastName": "Smith Updated",
+  "phoneNumber": "+1987654321",
+  "address": "456 Oak Ave",
+  "jobTitle": "Lead Developer",
+  "company": "Awesome Tech"
+}
+
+### Test Get User Session
+GET http://localhost:8080/api/user/session
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Test Update User Activity
+POST http://localhost:8080/api/user/activity
+Content-Type: application/json
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+{
+  "deviceInfo": "iPhone 15 Pro"
+}
+
+### Test Search Users
+GET http://localhost:8080/api/user/search?q=Jane
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Test Get User by ID
+GET http://localhost:8080/api/user/2
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Test Create Carrier History
+POST http://localhost:8080/api/carriers
+Content-Type: application/json
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+{
+  "companyName": "XYZ Transport",
+  "position": "Truck Driver",
+  "startDate": "2021-06-01T00:00:00Z",
+  "endDate": "2024-05-31T00:00:00Z",
+  "description": "Regional delivery and freight transport",
+  "vehicleType": "Box truck",
+  "licenseNumber": "CDL-789012"
+}
+
+### Test Get User's Carrier History
+GET http://localhost:8080/api/carriers
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+### Health Check
+GET http://localhost:8080/health
